@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Check Weekdays</title>
+  <style>
+    body {
+      background: linear-gradient(to right, pink, red);
+      height: 100vh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      margin: 0;
+    }
+    .container {
+      box-shadow: 0 6px 15px rgba(0, 0, 0, 0.2);
+      width: 25%;
+      border-radius: 12px;
+      background: palevioletred;
+      padding: 25px 30px;
+      height: 30vh;
+    }
+    input, button {
+      display: block;
+      width: 100%;
+      margin: 10px 0;
+      padding: 8px;
+      border-radius: 6px;
+      border: none;
+    }
+    button {
+      background-color: #ff5c8a;
+      color: white;
+      font-weight: bold;
+      cursor: pointer;
+    }
+    button:hover {
+      background-color: #e14d76;
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <input type="text" id="InputDay" placeholder="Enter a day (e.g., Monday)">
+    <button onclick="checkDays()">Check the weekday</button>
+    <p id="output"></p>
+  </div>
+
+  <script>
+    function checkDays() {
+      let inputTheday = document.getElementById("InputDay").value.trim().toLowerCase();
+      let workingDays = ["monday", "tuesday", "wednesday", "thursday", "friday"];
+      let weekEnds = ["saturday", "sunday"];
+      let output = document.getElementById("output");
+
+      if (workingDays.includes(inputTheday)) {
+        output.innerHTML = `${inputTheday} is a working day.`;
+      } else if (weekEnds.includes(inputTheday)) {
+        output.innerHTML = `${inputTheday} is a weekend.`;
+      } else {
+        output.innerHTML = "Invalid input.";
+      }
+    }
+  </script>
+</body>
+</html>

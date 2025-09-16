@@ -1,0 +1,22 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Driving Check</title>
+</head>
+<body>
+  <p id="result"></p>
+
+  <script>
+    let age = prompt("Enter your age:");
+    let result = document.getElementById("result");
+
+    if (age >= 18) {
+      result.innerHTML = "You are old enough to drive.";
+    } else {
+      result.innerHTML = `You are left with ${18 - age} years to drive.`;
+    }
+  </script>
+</body>
+</html>
